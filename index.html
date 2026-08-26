@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheplengu Community Group Portal - Transport Order Form</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #4c8c4a;
+      --background: #f4f6f8;
+      --surface: #ffffff;
+      --text: #2c3e50;
+      --border: #cccccc;
+      --radius: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    form {
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+    }
+
+    input[readonly] {
+      background-color: #e9ecef;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .summary-box {
+      background-color: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      padding: 12px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .summary-box p {
+      margin-bottom: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background-color: var(--primary-light);
+    }
+
+    footer {
+      background-color: #f8f9fa;
+      border-top: 1px solid var(--border);
+      padding: 15px 20px;
+      font-size: 0.85rem;
+    }
+
+    footer h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .contacts-grid p {
+      margin: 2px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Cheplengu Community Group Portal</h1>
+    <p>Tractor & Trip Transport Booking Form</p>
+  </header>
+
+  <form id="portalForm" onsubmit="handleFormSubmit(event)">
+    <!-- Registrar Info -->
+    <div class="form-group">
+      <label for="registrar">Registrar Name</label>
+      <input type="text" id="registrar" value="Sheveri Elvis" readonly>
+    </div>
+
+    <!-- Member Details -->
+    <div class="form-group">
+      <label for="memberName">Name of Member *</label>
+      <input type="text" id="memberName" required placeholder="Enter full name">
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number (07... or 01...) *</label>
+      <input type="tel" id="phone" pattern="^(07|01)[0-9]{8}$" required placeholder="e.g., 0712345678 or 0112345678">
+    </div>
+
+    <div class="form-group">
+      <label for="age">Age (18 to 30 years) *</label>
+      <select id="age" required>
+        <option value="" disabled selected>Select Age</option>
+        <option value="18">18</option>
+        <option value="19">19</option>
+        <option value="20">20</option>
+        <option value="21">21</option>
+        <option value="22">22</option>
+        <option value="23">23</option>
+        <option value="24">24</option>
+        <option value="25">25</option>
+        <option value="26">26</option>
+        <option value="27">27</option>
+        <option value="28">28</option>
+        <option value="29">29</option>
+        <option value="30">30</option>
+      </select>
+    </div>
+
+    <!-- Location & Rates -->
+    <div class="form-group">
+      <label for="collectionSite">Collection Site *</label>
+      <select id="collectionSite" required>
+        <option value="" disabled selected>Select Location</option>
+        <option value="Cheplengu">Cheplengu</option>
+        <option value="Kwa Daraja">Kwa Daraja</option>
+        <option value="Kwa Kipruto">Kwa Kipruto</option>
+        <option value="Kamruguiwa">Kamruguiwa</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="tripOption">Trip Distance & Price *</label>
+      <select id="tripOption" onchange="calculateTotal()" required>
+        <option value="" disabled selected>Select Trip Rate</option>
+        <option value="25">0.5 km — KES 25</option>
+        <option value="30">2.0 km — KES 30</option>
+        <option value="35">3.5 km — KES 35</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="tractorCapacity">Tractor Load Capacity & Price *</label>
+      <select id="tractorCapacity" onchange="calculateTotal()" required>
+        <option value="" disabled selected>Select Capacity Rate</option>
+        <option value="1200">3 Tonne — KES 1,200</option>
+        <option value="1700">4 Tonne — KES 1,700</option>
+        <option value="2500">5 Tonne — KES 2,500</option>
+      </select>
+    </div>
+
+    <!-- Booking Time & Payment Calculation -->
+    <div class="form-group">
+      <label for="orderTiming">Order Schedule *</label>
+      <select id="orderTiming" onchange="calculateTotal()" required>
+        <option value="" disabled selected>Select Order Schedule</option>
+        <option value="now">Make Order Now (Full Payment Required)</option>
+        <option value="later">Make Order Later (50% Deposit Required)</option>
+      </select>
+    </div>
+
+    <!-- Payment Methods -->
+    <div class="form-group">
+      <label for="paymentMethod">Method of Payment *</label>
+      <select id="paymentMethod" onchange="toggleBankFields()" required>
+        <option value="" disabled selected>Select Payment Method</option>
+        <option value="M-Pesa">M-Pesa</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+      </select>
+    </div>
+
+    <div id="bankDetailsGroup" class="form-group hidden">
+      <label for="bankName">Select Bank *</label>
+      <select id="bankName">
+        <option value="KCB">KCB</option>
+        <option value="Equity">Equity Bank</option>
+      </select>
+
+      <label for="accountNumber" style="margin-top: 10px;">Bank Account Number *</label>
+      <input type="text" id="accountNumber" placeholder="Enter bank account number">
+    </div>
+
+    <!-- Summary Box -->
+    <div class="summary-box">
+      <p><strong>Total Cost:</strong> KES <span id="totalCost">0</span></p>
+      <p><strong>Amount Payable Now:</strong> KES <span id="payableAmount">0</span></p>
+    </div>
+
+    <!-- Confirmation Field -->
+    <div class="form-group">
+      <label for="confirmName">Type Member Name to Confirm Signature *</label>
+      <input type="text" id="confirmName" required placeholder="Re-enter member name to confirm">
+    </div>
+
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <!-- Helpline Contact Information -->
+  <footer>
+    <h3>Helpline Support</h3>
+    <div class="contacts-grid">
+      <p><strong>WhatsApp:</strong> +254 119 211 076</p>
+      <p><strong>Call:</strong> +254 745 160 448</p>
+      <p><strong>Instagram:</strong> sheveri elvo</p>
+      <p><strong>Email:</strong> sheverielvo39@gmail.com</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function calculateTotal() {
+    const tripPrice = parseFloat(document.getElementById('tripOption').value) || 0;
+    const tractorPrice = parseFloat(document.getElementById('tractorCapacity').value) || 0;
+    const timing = document.getElementById('orderTiming').value;
+
+    const total = tripPrice + tractorPrice;
+    let payable = total;
+
+    if (timing === 'later') {
+      payable = total * 0.5;
+    }
+
+    document.getElementById('totalCost').innerText = total.toLocaleString();
+    document.getElementById('payableAmount').innerText = payable.toLocaleString();
+  }
+
+  function toggleBankFields() {
+    const method = document.getElementById('paymentMethod').value;
+    const bankGroup = document.getElementById('bankDetailsGroup');
+    const bankName = document.getElementById('bankName');
+    const accountNumber = document.getElementById('accountNumber');
+
+    if (method === 'Bank Transfer') {
+      bankGroup.classList.remove('hidden');
+      bankName.setAttribute('required', 'required');
+      accountNumber.setAttribute('required', 'required');
+    } else {
+      bankGroup.classList.add('hidden');
+      bankName.removeAttribute('required');
+      accountNumber.removeAttribute('required');
+    }
+  }
+
+  function handleFormSubmit(event) {
+    event.preventDefault();
+    const memberName = document.getElementById('memberName').value.trim();
+    const confirmName = document.getElementById('confirmName').value.trim();
+
+    if (memberName.toLowerCase() !== confirmName.toLowerCase()) {
+      alert('Confirmation name does not match member name. Please verify and submit again.');
+      return;
+    }
+
+    alert('Application submitted successfully!\nRegistrar: Sheveri Elvis\nMember: ' + memberName);
+  }
+</script>
+
+</body>
+</html>
